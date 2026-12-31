@@ -1,6 +1,6 @@
 import { getSharedNoteByToken } from "@/lib/notes/shareNote";
 import { Metadata } from "next";
-import Image from "next/image";
+import { LogoMark } from "@/components/LogoMark";
 import Link from "next/link";
 import { EyeOff } from "lucide-react";
 import { auth } from "@/lib/auth";
@@ -110,7 +110,7 @@ export default async function SharedNotePage({ params }: Props) {
       {!isOwner && (
         <header className="border-b border-border/60 bg-background/80 backdrop-blur-md sticky top-0 z-10 px-6 py-3 flex items-center justify-between">
           <Link href={session?.user ? "/workspace" : "/"} className="flex items-center gap-2.5">
-            <Image src="/logo.png" alt="ClearNotes" width={22} height={22} />
+            <LogoMark size={26} />
             <span className="text-sm font-semibold tracking-tight">ClearNotes</span>
           </Link>
           <span className="rounded-full bg-secondary/80 px-2.5 py-1 text-[11px] font-medium text-secondary-foreground">

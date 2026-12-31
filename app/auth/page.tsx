@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { LogoMark } from "@/components/LogoMark";
 import { authClient } from "@/lib/auth-client";
 import { Lock } from "lucide-react";
 
@@ -31,7 +31,7 @@ export default function AuthPage() {
 
           {/* Logo + brand inside card */}
           <div className="flex flex-col items-center gap-3 text-center mb-7">
-            <Image src="/logo.png" alt="ClearNotes" width={36} height={36} />
+            <LogoMark size={40} />
             <div>
               <h1 className="text-lg font-semibold tracking-tight text-foreground">
                 ClearNotes

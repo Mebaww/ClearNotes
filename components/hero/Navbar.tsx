@@ -1,28 +1,49 @@
 "use client";
 
+import { LogoMark } from "@/components/LogoMark";
+
 import { ModeToggle } from "../toggle";
 import { GetStartedButton } from "./GetStartedButton";
-import Image from "next/image";
 
 const Navbar = () => {
   return (
-    <header className="absolute top-0 z-20 w-full px-4 py-5 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl">
-        <nav className="flex w-full items-center justify-between rounded-full border border-border bg-card/80 px-5 py-3 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-xl dark:bg-card/60 dark:shadow-[0_8px_30px_rgba(0,0,0,0.3)]">
-          <a href="#" className="flex items-center gap-2">
-            <Image src="/logo.png" alt="Logo" width={25} height={25} />
-            <span className="font-heading text-lg tracking-tight text-foreground">
-              ClearNotes
-            </span>
-          </a>
-          <div className="flex items-center gap-6 sm:gap-8">
-            <ModeToggle />
-            <GetStartedButton
-              label="Get Started"
-              className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-primary/90 active:translate-y-0 active:scale-[0.98]"
-            />
-          </div>
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background">
+      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
+        <a
+          href="#"
+          className="group flex items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          aria-label="ClearNotes home"
+        >
+          <LogoMark size={32} />
+          <span className="font-heading text-base font-semibold tracking-tight sm:text-lg text-foreground">
+            ClearNotes
+          </span>
+        </a>
+
+        <nav className="hidden items-center gap-5 md:flex lg:gap-8" aria-label="Page">
+          {[
+            ["#the-notes", "Example note"],
+            ["#how-it-works", "How it works"],
+            ["#workspace", "Workspace"],
+            ["#faq", "FAQ"],
+          ].map(([href, label]) => (
+            <a
+              key={href}
+              href={href}
+              className="text-[13px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              {label}
+            </a>
+          ))}
         </nav>
+
+        <div className="flex items-center gap-2.5 sm:gap-3.5">
+          <ModeToggle />
+          <GetStartedButton
+            label="Get started"
+            className="inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-border px-2.5 text-[13px] font-medium text-foreground transition-colors hover:border-foreground/20 hover:bg-secondary/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:px-4"
+          />
+        </div>
       </div>
     </header>
   );

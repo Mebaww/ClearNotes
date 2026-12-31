@@ -1,6 +1,6 @@
 import { getSharedFolderByToken } from "@/lib/notes/shareFolder";
 import { Metadata } from "next";
-import Image from "next/image";
+import { LogoMark } from "@/components/LogoMark";
 import Link from "next/link";
 import { Folder, EyeOff, NotebookPen } from "lucide-react";
 import NoteCard from "@/components/workspace/notes/NoteCard";
@@ -80,7 +80,7 @@ export default async function SharedFolderPage({ params }: Props) {
       {isGuest && (
         <header className="border-b border-border/60 bg-background/80 backdrop-blur-md sticky top-0 z-10 px-6 py-3.5 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
-            <Image src="/logo.png" alt="ClearNotes" width={24} height={24} />
+            <LogoMark size={26} />
             <span className="text-sm font-semibold tracking-tight">ClearNotes</span>
           </Link>
           <span className="rounded-full bg-secondary/80 px-2.5 py-1 text-[11px] font-medium text-secondary-foreground">

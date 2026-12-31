@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
+import { LogoMark } from "@/components/LogoMark"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Home, NotebookPen, Settings, Share2 } from "lucide-react"
@@ -78,7 +78,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           href="/workspace"
           className="flex items-center gap-2.5 rounded-lg px-2 py-1 transition-opacity hover:opacity-80"
         >
-          <Image src="/logo.png" alt="ClearNotes" width={23} height={23} />
+          <LogoMark size={26} />
           <span className="text-sm font-semibold tracking-tight">ClearNotes</span>
         </Link>
       </SidebarHeader>

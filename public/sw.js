@@ -1,14 +1,15 @@
 // ClearNotes Service Worker
 // Handles push notifications and notification click events
 
-const CACHE_NAME = "clearnotes-v1";
+const CACHE_NAME = "clearnotes-v4";
 
 // Assets to pre-cache for offline support
 const STATIC_ASSETS = [
   "/",
   "/icon-192x192.png",
   "/icon-512x512.png",
-  "/logo.png",
+  "/logo-mark.png",
+  "/logo.svg",
 ];
 
 // Install event — pre-cache static assets

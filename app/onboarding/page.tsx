@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   FileText,
-  Sparkles,
   Search,
   ArrowRight,
   Upload,
@@ -30,7 +29,7 @@ export default function OnboardingPage() {
       ),
     },
     {
-      icon: Sparkles,
+      icon: FileText,
       headline: "Get clean, structured notes",
       description: "No more sifting through long pages. ClearNotes instantly extracts the core signal and organizes it into readable, actionable notes.",
       visual: (
